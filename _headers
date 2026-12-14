@@ -1,0 +1,26 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; worker-src 'self'
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/assets/data.js
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+
+/assets/thumbs/*
+  Cache-Control: public, max-age=86400
+
+/developer/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/projects/view/*
+  X-Robots-Tag: noindex, follow
+/404.html
+  X-Robots-Tag: noindex, nofollow
+/assets/responsive/*
+  Cache-Control: public, max-age=86400
