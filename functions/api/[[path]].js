@@ -1,6 +1,6 @@
 const states=['New','Contacted','In progress','Closed'];
 const encoder=new TextEncoder();
-const json=(body,status=200,headers={})=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}});
+const json=(body,status=200,headers={})=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Pragma':'no-cache','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin',...headers}});
 const fail=(error,status=400)=>json({error},status);
 const today=(d=new Date())=>new Date(d.getTime()+19800000).toISOString().slice(0,10);
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(s)))).map(n=>n.toString(16).padStart(2,'0')).join('');
@@ -8,7 +8,7 @@ function equal(a,b){if(a.length!==b.length)return false;let n=0;for(let i=0;i<a.
 const roles=['admin'];
 const password=env=>env.ADMIN_PASSWORD;
 const configured=(env,role)=>typeof env.SESSION_SECRET==='string'&&env.SESSION_SECRET.length>=32&&typeof password(env,role)==='string'&&password(env,role).length>=16;
-const cookieName=role=>'marker_'+role+'_v2';
+const cookieName=role=>'marker_'+role+'_v3';
 const cookie=(r,role)=>(r.headers.get('Cookie')||'').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName(role)+'='))?.split('=')[1]||'';
 const tokenHash=(token,env,role)=>hash(role+'\0'+token+'\0'+env.SESSION_SECRET+'\0'+password(env,role));
 const auth=async(r,env,role)=>{
@@ -42,7 +42,7 @@ export async function onRequest({request:r,env,params}){
  if(!db)return fail('Website service is not configured. Please contact MARKER directly.',503);
  const url=new URL(r.url);
  if(!secure&&!['localhost','127.0.0.1','[::1]'].includes(url.hostname))return fail('HTTPS is required.',403);
- if(method!=='GET'&&r.headers.get('Origin')!==url.origin)return fail('Invalid origin',403);
+ if(method!=='GET'&&(r.headers.get('Origin')!==url.origin||r.headers.get('Sec-Fetch-Site')==='cross-site'))return fail('Invalid origin',403);
  try{
   const [action,role]=path.split('/');
   if(['session','login','logout'].includes(action)&&roles.includes(role)&&path===action+'/'+role){
@@ -50,7 +50,7 @@ export async function onRequest({request:r,env,params}){
    if(action==='session'&&method==='GET')return json({authenticated:await auth(r,env,role)});
    if(action==='login'&&method==='POST'){
     const ip=await clientKey(r,env);if(await limited(db,'login:'+role+':'+ip,8,900))return fail('Too many attempts. Try again later.',429);
-    const d=await body(r);if(typeof d.password!=='string'||!equal(await hash(d.password),await hash(password(env,role))))return fail('Incorrect password.',401);
+    const d=await body(r);if(typeof d.password!=='string'||d.password.length>1024||!equal(await hash(d.password),await hash(password(env,role))))return fail('Incorrect password.',401);
     const token=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(n=>n.toString(16).padStart(2,'0')).join('');
     const old=cookie(r,role);if(old)await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await tokenHash(old,env,role)).run();
     await db.batch([db.prepare('DELETE FROM sessions WHERE expires<=?').bind(Date.now()),db.prepare('INSERT INTO sessions(token_hash,role,expires) VALUES (?,?,?)').bind(await tokenHash(token,env,role),role,Date.now()+8*3600000)]);
@@ -59,7 +59,7 @@ export async function onRequest({request:r,env,params}){
    if(action==='logout'&&method==='POST'){const token=cookie(r,role);if(token)await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await tokenHash(token,env,role)).run();return json({ok:true},200,{'Set-Cookie':makeCookie(role,'',0,secure)})}
    return fail('Method not allowed',405);
   }
-  if(path==='enquiry'&&method==='POST'){if(typeof env.SESSION_SECRET!=='string'||env.SESSION_SECRET.length<32)return fail('Online enquiries are temporarily unavailable. Please call MARKER.',503);const d=await body(r);const name=clean(d.name,100),phone=clean(d.phone,20),interest=clean(d.interest,150)||'Callback request',location=clean(d.location,150),message=clean(d.message,2000);if(d.website)return fail('Unable to submit enquiry.');if(!name||!(/^[+\d\s().-]{7,20}$/.test(phone))||phone.replace(/\D/g,'').length<7)return fail('Please complete the required fields and enter a valid phone number.');const ip=await clientKey(r,env);if(await limited(db,'enquiry:'+ip,8,3600))return fail('Too many enquiries. Please call the office or try again later.',429);const id=crypto.randomUUID();await db.prepare('INSERT INTO enquiries (id,name,phone,interest,location,message,created_at,status) VALUES (?,?,?,?,?,?,?,?)').bind(id,name,phone,interest,location,message,new Date().toISOString(),'New').run();return json({ok:true,id},201)}
+  if(path==='enquiry'&&method==='POST'){if(typeof env.SESSION_SECRET!=='string'||env.SESSION_SECRET.length<32)return fail('Online enquiries are temporarily unavailable. Please call MARKER.',503);const d=await body(r);const name=clean(d.name,100),phone=clean(d.phone,20),interest=clean(d.interest,150)||'Callback request',location=clean(d.location,150),message=clean(d.message,2000);if(d.website)return fail('Unable to submit enquiry.');if(!name||!(/^[+\d\s().-]{7,20}$/.test(phone))||phone.replace(/\D/g,'').length<7)return fail('Please complete the required fields and enter a valid phone number.');const ip=await clientKey(r,env);if(await limited(db,'enquiry:'+ip,8,3600))return fail('Too many enquiries. Please call the office or try again later.',429);const id=crypto.randomUUID();await db.prepare('INSERT INTO enquiries (id,name,phone,interest,location,message,created_at,status) VALUES (?,?,?,?,?,?,?,?)').bind(id,name,phone,interest,location,message,new Date().toISOString(),'New').run();return json({ok:true},201)}
   if(path==='visit'&&method==='POST'){
    if(typeof env.SESSION_SECRET!=='string'||env.SESSION_SECRET.length<32)return fail('Analytics not configured.',503);
    const d=await body(r),visitor=clean(d.visitor,100),page=clean(d.page,100);
@@ -90,7 +90,7 @@ export async function onRequest({request:r,env,params}){
     db.prepare('SELECT page,SUM(views) AS views FROM page_views GROUP BY page ORDER BY views DESC,page ASC'),
     db.prepare('SELECT status,COUNT(*) AS n FROM enquiries GROUP BY status')
    ];
-   if(includeEnquiries)queries.push(db.prepare('SELECT * FROM enquiries ORDER BY created_at DESC,id DESC'));
+   if(includeEnquiries)queries.push(db.prepare('SELECT id,name,phone,interest,location,message,created_at,status FROM enquiries ORDER BY created_at DESC,id DESC'));
    const [total,tod,previous,views,week,weekViews,last7,dailyV,dailyP,pages,counts,enquiries]=await db.batch(queries);
    const n=x=>Number(x.results[0]?.n||0);
    const daily=Array.from({length:7},(_,i)=>{const day=shift(start,i);return{day,visitors:Number(dailyV.results.find(v=>v.day===day)?.n||0),views:Number(dailyP.results.find(v=>v.day===day)?.n||0)}});
@@ -102,5 +102,5 @@ export async function onRequest({request:r,env,params}){
   }
   if(path.startsWith('enquiry/')&&method==='PATCH'){const d=await body(r),id=path.split('/')[1];if(!states.includes(d.status))return fail('Invalid status');const resp=await db.prepare('UPDATE enquiries SET status=? WHERE id=?').bind(d.status,id).run();if(!resp.meta.changes)return fail('Enquiry not found',404);return json({ok:true})}
   return fail('Not found',404);
- }catch(e){if(e.status)return fail(e.message,e.status);console.error('MARKER API request failed:',path);return fail('Unable to complete your request. Please try again.',500)}
+ }catch(e){if(e.status)return fail(e.message,e.status);console.error('MARKER API request failed');return fail('Unable to complete your request. Please try again.',500)}
 }

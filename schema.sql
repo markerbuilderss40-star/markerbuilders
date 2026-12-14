@@ -24,3 +24,7 @@ INSERT OR IGNORE INTO gallery(id,title,category,position,asset) SELECT 'residenc
 INSERT OR IGNORE INTO gallery(id,title,category,position,asset) SELECT 'residence-7','Marker Mist','Residential','7','assets/residence-7.webp' WHERE NOT EXISTS (SELECT 1 FROM marker_migrations WHERE id='gallery-v1');
 INSERT OR IGNORE INTO gallery(id,title,category,position,asset) SELECT 'residence-8','Modern two-storey residence','Residential','8','assets/residence-8.webp' WHERE NOT EXISTS (SELECT 1 FROM marker_migrations WHERE id='gallery-v1');
 INSERT OR IGNORE INTO marker_migrations(id) VALUES ('gallery-v1');
+
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, role TEXT NOT NULL CHECK(role IN ('admin')), expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
+CREATE INDEX IF NOT EXISTS limits_expiry ON limits(expires);
