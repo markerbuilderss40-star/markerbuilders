@@ -72,3 +72,21 @@ document.querySelectorAll('[data-back]').forEach(a=>a.addEventListener('click',e
  const ref=new URL(document.referrer);
  if(ref.href!==location.href&&ref.origin===location.origin&&ref.pathname.startsWith(siteBase.pathname)&&history.length>1){e.preventDefault();history.back()}
 }catch{}}));
+
+// Projects portfolio status filter: static content stays accessible without JavaScript.
+const portfolioFilterBar=document.getElementById('portfolio-filters');
+if(portfolioFilterBar){
+ const buttons=[...portfolioFilterBar.querySelectorAll('[data-project-filter]')];
+ const groups=[...document.querySelectorAll('[data-project-group]')];
+ function selectProjectStage(stage){
+  if(!buttons.some(b=>b.dataset.projectFilter===stage))stage='all';
+  buttons.forEach(b=>{const active=b.dataset.projectFilter===stage;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});
+  groups.forEach(group=>{group.hidden=stage!=='all'&&group.dataset.projectGroup!==stage});
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>selectProjectStage(b.dataset.projectFilter)));
+ selectProjectStage(params.get('stage')||'all');
+ portfolioFilterBar.hidden=false;
+ // Restore a visible group if a direct project anchor is followed.
+ function revealProjectAnchor(){const id=location.hash.slice(1);const target=id&&document.getElementById(id);const group=target&&target.closest('[data-project-group]');if(group?.hidden)selectProjectStage(group.dataset.projectGroup)}
+ revealProjectAnchor();window.addEventListener('hashchange',revealProjectAnchor);
+}

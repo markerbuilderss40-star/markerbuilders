@@ -29,3 +29,10 @@
   X-Robots-Tag: noindex, nofollow
 /assets/responsive/*
   Cache-Control: public, max-age=86400
+
+/site.webmanifest
+  Cache-Control: no-cache
+/sitemap.xml
+  Cache-Control: no-cache
+/robots.txt
+  Cache-Control: no-cache
