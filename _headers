@@ -36,3 +36,6 @@
   Cache-Control: no-cache
 /robots.txt
   Cache-Control: no-cache
+
+/assets/muhammad-iqbal-founder-mobile.webp
+  Cache-Control: public, max-age=86400

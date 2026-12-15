@@ -1,5 +1,8 @@
 'use strict';
 const siteBase=new URL('../',document.currentScript.src),params=new URLSearchParams(location.search);
+// Preserve older project filter URLs; native links/CSS handle all interaction.
+const stage=params.get('stage');
+if(stage&&!location.hash&&document.getElementById('filter-'+stage))location.replace('#filter-'+stage);
 const menu=document.getElementById('menu'),nav=document.getElementById('navigation');
 if(menu&&nav){const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')};menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()})}
 // Slide the public header away while scrolling down, and restore it on the way up.
@@ -26,7 +29,7 @@ const yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFull
 let installPrompt;const install=document.getElementById('install'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(install&&!standalone&&location.protocol!=='file:'){install.classList.add('available');install.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;if(choice.outcome==='accepted')install.classList.remove('available')}else alert('Open the browser menu and choose Install app or Add to Home Screen. On iPhone, tap Share, then Add to Home Screen.')})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(install&&!standalone)install.classList.add('available')});window.addEventListener('appinstalled',()=>install?.classList.remove('available'));
-if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register(new URL('sw.js',siteBase)).catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register(new URL('sw.js',siteBase),{updateViaCache:'none'}).catch(()=>{}));
 const filters=()=>[...document.querySelectorAll('.filter')],photos=()=>[...document.querySelectorAll('.photo')];
 function applyFilter(filter){if(!filters().some(b=>b.dataset.filter===filter))filter='All';filters().forEach(b=>{const match=b.dataset.filter===filter;b.classList.toggle('selected',match);b.setAttribute('aria-pressed',String(match))});photos().forEach(p=>p.hidden=filter!=='All'&&p.dataset.category!==filter)}
 document.addEventListener('click',e=>{const b=e.target.closest('.filter');if(b)applyFilter(b.dataset.filter)});if(filters().length)applyFilter(params.get('type')||'All');
@@ -72,21 +75,3 @@ document.querySelectorAll('[data-back]').forEach(a=>a.addEventListener('click',e
  const ref=new URL(document.referrer);
  if(ref.href!==location.href&&ref.origin===location.origin&&ref.pathname.startsWith(siteBase.pathname)&&history.length>1){e.preventDefault();history.back()}
 }catch{}}));
-
-// Projects portfolio status filter: static content stays accessible without JavaScript.
-const portfolioFilterBar=document.getElementById('portfolio-filters');
-if(portfolioFilterBar){
- const buttons=[...portfolioFilterBar.querySelectorAll('[data-project-filter]')];
- const groups=[...document.querySelectorAll('[data-project-group]')];
- function selectProjectStage(stage){
-  if(!buttons.some(b=>b.dataset.projectFilter===stage))stage='all';
-  buttons.forEach(b=>{const active=b.dataset.projectFilter===stage;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});
-  groups.forEach(group=>{group.hidden=stage!=='all'&&group.dataset.projectGroup!==stage});
- }
- buttons.forEach(b=>b.addEventListener('click',()=>selectProjectStage(b.dataset.projectFilter)));
- selectProjectStage(params.get('stage')||'all');
- portfolioFilterBar.hidden=false;
- // Restore a visible group if a direct project anchor is followed.
- function revealProjectAnchor(){const id=location.hash.slice(1);const target=id&&document.getElementById(id);const group=target&&target.closest('[data-project-group]');if(group?.hidden)selectProjectStage(group.dataset.projectGroup)}
- revealProjectAnchor();window.addEventListener('hashchange',revealProjectAnchor);
-}
