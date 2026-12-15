@@ -144,7 +144,6 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 main:has(#filter-completed:target)>[data-project-group]:not([data-project-group="completed"]){display:none}
 main:has(#filter-ongoing:target)>[data-project-group]:not([data-project-group="ongoing"]){display:none}
 main:has(#filter-upcoming:target)>[data-project-group]:not([data-project-group="upcoming"]){display:none}
-main:has(#filter-other:target)>[data-project-group]:not([data-project-group="other"]){display:none}
 .portfolio-section[data-project-group]{padding-block:clamp(28px,4vw,58px)}
 .portfolio-section[data-project-group] .portfolio-entry:first-child{padding-top:0;border-top:0}
 .hero-content .eyebrow{white-space:normal;overflow-wrap:anywhere}
