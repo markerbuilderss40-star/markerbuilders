@@ -1,28 +1,28 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://markerbuilders.com/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/about/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/contact/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/dream-nest/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/enquiry/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/gallery/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://markerbuilders.com/assets/gallery-01.webp</image:loc>
     </image:image>
@@ -77,66 +77,81 @@
   </url>
   <url>
     <loc>https://markerbuilders.com/policy/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/privacy/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/health-city/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/iravimangalam/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/machingal/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/magic/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/midtown/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/pathaikkara/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/perinthalmanna-58/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/perinthalmanna-80/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/perinthalmanna-residences/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/ponniakurishi/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/ptm/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/projects/tirur/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://markerbuilders.com/services/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://markerbuilders.com/awards/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/awards/best-emerging-builder-2022.webp</image:loc>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://markerbuilders.com/assets/awards/ceremony-poster.webp</video:thumbnail_loc>
+      <video:title>Best Emerging Builder Award 2022 — 24 Brand Awards</video:title>
+      <video:description>MARKER Builders &amp; Developers Pvt Ltd, Perinthalmanna, Malappuram, received the Best Emerging Builder Award in 2022 at the 24 Brand Awards. View the award photo and ceremony video.</video:description>
+      <video:content_loc>https://markerbuilders.com/assets/awards/best-emerging-builder-2022.mp4</video:content_loc>
+      <video:duration>39</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

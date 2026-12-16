@@ -3,6 +3,16 @@ const siteBase=new URL('../',document.currentScript.src),params=new URLSearchPar
 // Preserve older project filter URLs; native links/CSS handle all interaction.
 const stage=params.get('stage');
 if(stage&&!location.hash&&document.getElementById('filter-'+stage))location.replace('#filter-'+stage);
+// Reflect the current project filter for assistive technologies without changing native hash navigation.
+const portfolioFilters=[...document.querySelectorAll('.portfolio-filter')];
+if(portfolioFilters.length){
+ const syncPortfolioFilter=()=>{
+  const active=portfolioFilters.find(a=>a.hash===location.hash)||portfolioFilters[0];
+  portfolioFilters.forEach(a=>{if(a===active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ };
+ syncPortfolioFilter();
+ window.addEventListener('hashchange',syncPortfolioFilter);
+}
 const menu=document.getElementById('menu'),nav=document.getElementById('navigation');
 if(menu&&nav){const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')};menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()})}
 // Slide the public header away while scrolling down, and restore it on the way up.

@@ -148,3 +148,61 @@ main:has(#filter-upcoming:target)>[data-project-group]:not([data-project-group="
 .portfolio-section[data-project-group] .portfolio-entry:first-child{padding-top:0;border-top:0}
 .hero-content .eyebrow{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:500px){.portfolio-filter-controls{gap:6px;padding-block:12px}.portfolio-filter{padding:9px 12px;font-size:13px;min-height:40px}}
+
+/* Keep the additional Awards item comfortable at narrower desktop widths. */
+@media (min-width:921px) and (max-width:1040px){
+  .header .navlinks{gap:9px}
+  .header .nav .btn{font-size:13px;white-space:nowrap;padding-inline:9px}
+}
+/* Project status selector: a clear control strip aligned with the portfolio. */
+.portfolio-filter-bar{background:#f6f6f1;border-bottom:1px solid #d9d9d0;border-top:3px solid var(--accent)}
+.portfolio-filter-layout{display:flex;align-items:center;gap:24px;padding-block:19px}
+.portfolio-filter-label{font-size:13px;font-weight:700;letter-spacing:.035em;white-space:nowrap;color:#4e4e47}
+.portfolio-filter-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,560px);padding:0}
+.portfolio-filter{display:flex;align-items:center;justify-content:center;text-align:center;border-color:#cbcbc3;border-radius:5px;padding:12px 16px;min-height:46px;font-weight:700;font-size:14px}
+.portfolio-filter:hover{background:#fff9e4;border-color:#a48c39}
+.portfolio-filter:target,main:not(:has(.portfolio-filter:target)) #filter-all{background:var(--accent);border-color:#d2a100;color:var(--ink);box-shadow:inset 0 -3px 0 #17171422}
+@media(max-width:640px){
+ .portfolio-filter-layout{display:block;padding-block:14px}
+ .portfolio-filter-label{display:block;margin-bottom:9px}
+ .portfolio-filter-controls{width:100%;gap:6px}
+ .portfolio-filter{font-size:13px;min-height:44px;padding:10px 7px}
+}
+@media(max-width:380px){.portfolio-filter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Awards — the original photo remains fully visible; ceremony video loads only on play. */
+.award-feature{background:var(--ink);color:#fff;padding:clamp(38px,5.7vw,90px) 0}
+.award-feature-grid{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(24px,4vw,65px);align-items:center}
+.award-copy .eyebrow{margin-bottom:24px}
+.award-year{font-weight:650;color:#d8d8cc;letter-spacing:.035em;font-size:14px;margin-bottom:14px}
+.award-year span{color:var(--accent);padding-inline:6px}
+.award-feature h1{font-size:clamp(2.6rem,4.6vw,5.5rem);letter-spacing:-.055em;line-height:1.04;margin-bottom:24px}
+.award-feature h1 em{font-family:var(--serif);font-weight:400;color:var(--accent)}
+.award-intro{font-size:clamp(1rem,1.2vw,1.13rem);line-height:1.7;color:#d7d7cf;max-width:540px;margin:0 0 14px}
+.award-copy .button-row{margin-top:28px}
+.award-photo{margin:0;min-width:0;border:1px solid #ffffff24;background:#23231f;border-radius:5px;overflow:hidden}
+.award-photo img{width:100%;height:auto;display:block}
+.award-photo figcaption{padding:11px 15px;color:#deded5;font-size:13px}
+.award-video-section{background:var(--cream);padding-block:clamp(42px,6vw,86px)}
+.award-video-grid{display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:clamp(24px,5vw,80px);align-items:center}
+.award-video-copy h2,.award-related h2{font-size:clamp(2.15rem,3.7vw,4.25rem);margin-bottom:19px}
+.award-video-copy p,.award-related p{max-width:570px;font-size:1.04rem}
+.award-video-copy .award-source{font-size:13px;margin-top:16px;color:var(--muted)}
+.award-player{overflow:hidden;border:1px solid #d2d2cb;border-radius:5px;background:#171714}
+.award-player video{display:block;width:100%;height:auto;aspect-ratio:854/480;background:#171714}
+.award-related{padding-block:clamp(44px,6vw,86px)}
+.award-related .button-row{margin-top:24px}
+@media(max-width:850px){
+ .award-feature-grid,.award-video-grid{grid-template-columns:minmax(0,1fr)}
+ .award-feature h1{font-size:clamp(2.55rem,7vw,4.75rem)}
+ .award-title-break{display:none}
+ .award-copy .eyebrow{margin-bottom:16px}
+}
+@media(max-width:500px){
+ .award-feature h1{margin-bottom:18px}
+ .award-feature .button-row a{width:100%}
+ .award-photo figcaption{padding:10px 12px;font-size:12px}
+}
+/* No animated state changes for reduced-motion users. */
+@media(prefers-reduced-motion:reduce){.portfolio-filter{transition:none}}
+@media(max-width:920px){.header .navlinks.open{max-height:calc(100dvh - 75px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}}
