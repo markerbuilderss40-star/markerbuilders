@@ -1,6 +1,6 @@
 const BASE=new URL('./',self.location.href);
 const PREFIX='marker-'+BASE.pathname+'-';
-const CACHE=PREFIX+'v36', MEDIA=CACHE+'-media';
+const CACHE=PREFIX+'v37', MEDIA=CACHE+'-media';
 const CORE=['index.html','site.webmanifest?v=35','assets/style.css?v=36','assets/app.js?v=36','assets/data.js?v=35','assets/logo.png','assets/logo-white.png','assets/icon-192.png','assets/icon-512.png'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith(PREFIX)||k==='marker-v1'&&BASE.pathname==='/')&&k!==CACHE&&k!==MEDIA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
