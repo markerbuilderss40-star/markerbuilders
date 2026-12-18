@@ -2,11 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://markerbuilders.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/home/gallery-13-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/home/gallery-14-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/home/gallery-17-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/muhammad-iqbal-founder.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/gallery-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/gallery-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/gallery-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/gallery-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/gallery-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/gallery-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/home/gallery-12-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/muhammad-iqbal-founder-mobile.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://markerbuilders.com/about/</loc>
     <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-14-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-13-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/muhammad-iqbal-founder.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-17-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/muhammad-iqbal-founder-mobile.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://markerbuilders.com/contact/</loc>
@@ -15,6 +66,12 @@
   <url>
     <loc>https://markerbuilders.com/dream-nest/</loc>
     <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-17-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-10-1280.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://markerbuilders.com/enquiry/</loc>
@@ -73,6 +130,9 @@
     </image:image>
     <image:image>
       <image:loc>https://markerbuilders.com/assets/gallery-17.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-10-1280.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -137,7 +197,13 @@
   </url>
   <url>
     <loc>https://markerbuilders.com/services/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-13-1280.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://markerbuilders.com/assets/responsive/gallery-12-1280.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://markerbuilders.com/awards/</loc>
